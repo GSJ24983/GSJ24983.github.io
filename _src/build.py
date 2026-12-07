@@ -46,6 +46,7 @@ CASE_PDFS = [('dairy-case-study.pdf', 'Case: dairy platform - full deck', ''),
 RES = '<p style="margin:14px 0 0;font-size:14px">R&eacute;sum&eacute; (PDF): %s</p>'
 LNK = '<a href="%s" target="_blank" rel="noopener">%s</a>'
 
+FW_ALSO_IIBA = 'Also: credited contributor to the IIBA&rsquo;s Product Ownership Analysis guide'
 FW_SWAN_LI = '<li>Swanubhava&trade;<small>My product management behavioural model</small></li>'
 FW_GBT_LI = '<li>Goal-based travel package model<small>Build a trip around the traveller&rsquo;s goal, not the destination.</small></li>'
 
@@ -59,7 +60,7 @@ SITES = {
                also='Also: <a href="swanubhava/">Swanubhava&trade; training</a> &middot; <a href="consulting/">Product consulting</a>',
                og='assets/og-owl.png',
                vars=dict(journey_resumes=RES % (LNK % ('resume.pdf', 'Product Manager') + ' | ' + LNK % ('resume-ai-product.pdf', 'AI Product Manager')),
-                         deeper_note='Each of these opens the full version on How I think.', deeper_fw_first=FW_SWAN_LI,
+                         deeper_note='Each of these opens the full version on How I think.', deeper_fw_first=FW_SWAN_LI, fw_also=FW_ALSO_IIBA + '.',
                          swan_href='swanubhava/', contact_belief='Open to senior product and transformation roles.',
                          reach_engage='', facts=FT_FACTS, book_note='', open_cls='open lite')),
     'con': dict(dir='consulting/', persona='con', theme='theme-con.css', name='Gaurav Joshi', ink='#1F1A14', paper='#ECE7DD', accent='#8A4B12',
@@ -69,7 +70,7 @@ SITES = {
                 also='Also: <a href="../swanubhava/">Swanubhava&trade; training</a> &middot; <a href="../">Full-time roles</a>',
                 og='assets/og-owl.png',
                 vars=dict(journey_resumes=RES % (LNK % ('resume-transformation.pdf', 'Transformation Consultant')),
-                          deeper_note='Each of these opens the full version on Proof or Thought process.', deeper_fw_first=FW_GBT_LI,
+                          deeper_note='Each of these opens the full version on Proof or Thought process.', deeper_fw_first=FW_GBT_LI, fw_also=FW_ALSO_IIBA + ', and speaker at the IPA Summit on &lsquo;The Sherlock Way&rsquo; - simplifying complex business processes for automation.',
                           contact_belief='Open to consulting, fractional and advisory product engagements.',
                           reach_engage=ENGAGE % '<button class="btn" type="button" data-dialog="hw-con">How we&rsquo;d work</button>',
                           facts=SHORT_FACTS, book_note='For consulting conversations.', open_cls='open lite')),
@@ -96,7 +97,7 @@ PAGES = [
      '<div id="landing" class="home-hero">\n<!--#include landing-brand-->\n<section id="ask-gaurav-inline" hidden style="width:100%;margin:0 0 4px"></section>\n</div>\n'
      '<!--#include pitch-ft-->\n<!--#include day-one-->\n<!--#include pm-view-ft-->\n<!--#include quote-ft-->', [], ['gsap']),
     ('ft', 'who-am-i.html', 'who-am-i.html', 'Who I am - Gaurav Joshi', 'Results, AI work, career journey and skill map.',
-     SR % 'Who I am' + '<!--#include moved-->\n<!--#include quote-glenn-->\n<!--#include ai-->\n<!--#include journey-->\n<!--#include skills-->\n<!--#include deeper-->\n<!--#include who-signoff-->', [], ['gsap']),
+     SR % 'Who I am' + '<!--#include moved-->\n<!--#include quote-glenn-->\n<!--#include ai-->\n<!--#include sessions-->\n<!--#include journey-->\n<!--#include skills-->\n<!--#include deeper-->\n<!--#include who-signoff-->', [], ['gsap']),
     ('ft', 'how-i-think.html', 'how-i-think.html', 'How I think - Gaurav Joshi', 'Three cases, frameworks and 28 articles.',
      SR % 'How I think' + CASES_ALL + '\n<!--#include fw-head-->\n<!--#include fw-swan-->\n<!--#include fw-list-->\n<!--#include articles-->\n<!--#include hit-signoff-->', [], []),
     ('ft', 'in-their-words.html', 'in-their-words.html', 'In their words - Gaurav Joshi', 'Sixteen LinkedIn recommendations, exactly as written.',
@@ -126,7 +127,7 @@ PAGES = [
      SR % 'Try a scenario' + '<div class="swtr">\n<!--#include tr-delivery-->\n<!--#include tr-trailer-->\n</div>\n<section id="cases"><div class="wrap">\n<h2 class="head">The platform behind the scenarios</h2>\n<!--#include case-puppeteer-->\n</div></section>\n<!--#include sw-signoff-->',
      ['book', 'hw-tr'], []),
     ('sw', 'trainer.html', 'trainer.html', 'The trainer - Swanubhava™', 'Gaurav Joshi: career journey and what people say about working with him.',
-     SR % 'The trainer' + '<!--#include journey-->\n<!--#include themes-->\n' + RECS_MENTOR_FIRST + '\n<!--#include curious-->\n<!--#include sw-signoff-->',
+     SR % 'The trainer' + '<!--#include tr-sessions-->\n<!--#include journey-->\n<!--#include themes-->\n' + RECS_MENTOR_FIRST + '\n<!--#include curious-->\n<!--#include sw-signoff-->',
      ['book', 'hw-tr'], ['gsap']),
     ('sw', 'contact.html', 'contact.html', 'Get in touch - Swanubhava™', 'Book a call about Swanubhava™ training, formats and how an engagement starts.',
      '<!--#include contact-head-->\n<!--#include contact-reach-->\n<!--#include book-call-->\n<!--#include owl-signoff-->',
