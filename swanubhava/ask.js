@@ -174,7 +174,14 @@
 .ag-game:focus-visible{box-shadow:0 0 0 2px var(--spruce,#1D6657)}\
 .ag-ghint{font-size:11px;color:var(--ink-soft,#535A56);text-align:center;margin:7px 0 0}\
 @media(prefers-reduced-motion:reduce){.ag-wave,.ag-globe.ag-pop{animation:none}.ag-wt,.ag-wqa,.ag-wstat span{transition:none}}\
-@media print{.ag-btn,.ag-panel,.ag-dim{display:none!important}}";
+.ag-fx{transition:filter .45s ease,opacity .45s ease}\
+.ag-focus-blur{filter:blur(7px) saturate(.8);opacity:.55;pointer-events:none;user-select:none}\
+.ag-focus-exit{display:flex;justify-content:center;margin:14px 0 4px}.ag-focus-exit[hidden]{display:none}\
+.ag-focus-exit a{font:600 14.5px var(--sans,system-ui,sans-serif);color:var(--ink,#17201D);background:var(--paper-2,#F5F5F2);border:1px solid var(--rule,#C4C7C1);border-radius:999px;padding:9px 18px;text-decoration:none}\
+.ag-focus-exit a:hover{border-color:var(--plum,#17201D);text-decoration:none}\
+@media(max-width:560px){.ag-focus-exit{position:fixed;left:0;right:0;top:calc(10px + env(safe-area-inset-top,0px));margin:0;z-index:70;pointer-events:none}.ag-focus-exit a{pointer-events:auto;box-shadow:0 8px 22px rgba(23,32,29,.22)}}\
+@media(prefers-reduced-motion:reduce){.ag-fx{transition:none}}\
+@media print{.ag-btn,.ag-panel,.ag-dim,.ag-focus-exit{display:none!important}.ag-focus-blur{filter:none;opacity:1}}";
   var TICK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l5 2v4c0 3.2-2.1 5.6-5 6.9-2.9-1.3-5-3.7-5-6.9v-4z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.6 8.1l1.7 1.7 3.2-3.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
   function av() { var a = document.createElement("span"); a.className = "ag-av"; a.innerHTML = OWL; return a; }
   var style = document.createElement("style"); style.textContent = css; document.head.appendChild(style);
@@ -297,7 +304,9 @@
   function renderIntro() {
     log.innerHTML = "";
     var hello = el("div", { class: "ag-m ag-a ag-hello" });
-    if (INLINE) hello.appendChild(el("p", { text: "Hi, I'm " + NAME + ". Ask about Gaurav's work, roles or availability - I answer only from his portfolio." }));
+    if (INLINE) hello.appendChild(el("p", { text: SITE === "tr"
+      ? "Hi, I'm " + NAME + ". Ask what Swanubhava™ is, how it's different, or how to try it - I answer only from Gaurav's portfolio."
+      : "Hi, I'm " + NAME + ". Ask about Gaurav's work, roles or availability - I answer only from his portfolio." }));
     else {
     hello.appendChild(el("p", { text: "Hi, I'm " + NAME + ", Gaurav's AI assistant." }));
     hello.appendChild(el("p", { text: "Ask about his work, roles or availability. I answer only from his portfolio, and say so when something isn't there." }));
@@ -750,6 +759,67 @@
   });
   syncWho();
 
+  // ---------- focus mode: on a site's home page, blur everything except OWL until the visitor moves on ----------
+  // Every visitor to a site's home page (Full-time, Consulting, Training), once per visit.
+  // Add ?owl=focus to any home page to see it again. Leaves on: the 'Open the full site'
+  // link, Esc, a tap on the blurred page, a link inside OWL, or scrolling OWL out of view.
+  var focusOn = false, focusEls = [], focusExit = null, focusObs = null;
+  function focusWanted() {
+    if (!inlineHost) return false;
+    if (/[?&]owl=focus\b/.test(location.search)) return true;
+    if (get("focusDone", false) || history.length) return false;
+    return SITE === "ft" || SITE === "con" || SITE === "tr";
+  }
+  function startFocus() {
+    if (focusOn || !focusWanted()) return;
+    focusOn = true; set("focusDone", true);
+    focusExit = el("div", { class: "ag-focus-exit" });
+    focusExit.appendChild(el("a", { href: "#", text: "Open the full site", onclick: function (e) { e.preventDefault(); endFocus(); window.scrollTo({ top: 0, behavior: "smooth" }); } }));
+    inlineHost.parentNode.insertBefore(focusExit, inlineHost.nextSibling);
+    var node = inlineHost;
+    while (node && node !== document.body) {
+      var kids = node.parentNode ? node.parentNode.children : [];
+      for (var i = 0; i < kids.length; i++) {
+        var k = kids[i];
+        if (k === node || k === focusExit || /^(SCRIPT|STYLE|LINK|svg)$/i.test(k.tagName) || /(^|\s)ag-/.test(k.className || "")) continue;
+        k.classList.add("ag-fx", "ag-focus-blur"); k.setAttribute("inert", ""); focusEls.push(k);
+      }
+      node = node.parentNode;
+    }
+    var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Phones: leave room at the top for the fixed 'Open the full site' button. Wider screens: centre OWL.
+    var r = inlineHost.getBoundingClientRect(), vh = window.innerHeight;
+    var gap = window.innerWidth <= 560 ? 64 : Math.max(16, (vh - r.height) / 2);
+    window.scrollTo({ top: Math.max(0, r.top + window.pageYOffset - gap), behavior: still ? "auto" : "smooth" });
+    setTimeout(function () {
+      if (!focusOn) return;
+      document.addEventListener("click", focusClick, true);
+      document.addEventListener("keydown", focusKey);
+      if ("IntersectionObserver" in window) {
+        focusObs = new IntersectionObserver(function (en) { if (en[0] && en[0].intersectionRatio < 0.25) endFocus(); }, { threshold: [0, 0.25] });
+        focusObs.observe(inlineHost);
+      }
+    }, 900);   // after the smooth scroll settles
+  }
+  function focusClick(e) {
+    var a = e.target.closest && e.target.closest("a[href]");
+    if (inlineHost.contains(e.target) && !a) return;           // typing, starters, feedback: stay focused
+    if (focusExit && focusExit.contains(e.target)) return;
+    endFocus();                                               // a link in OWL, or a tap on the blurred page
+  }
+  function focusKey(e) { if (e.key === "Escape" && !big) endFocus(); }
+  function endFocus() {
+    if (!focusOn) return; focusOn = false;
+    document.removeEventListener("click", focusClick, true);
+    document.removeEventListener("keydown", focusKey);
+    if (focusObs) { focusObs.disconnect(); focusObs = null; }
+    focusEls.forEach(function (k) { k.classList.remove("ag-focus-blur"); k.removeAttribute("inert"); });
+    var done = focusEls; focusEls = [];
+    setTimeout(function () { done.forEach(function (k) { k.classList.remove("ag-fx"); }); }, 500);
+    if (focusExit && focusExit.parentNode) focusExit.parentNode.removeChild(focusExit);
+    focusExit = null;
+  }
+
   // ---------- kill switch: show the button only if the Worker says the assistant is online ----------
   function applyStatus(st) {
     if (st.starters) STARTERS = st.starters;
@@ -759,6 +829,8 @@
     if (inlineHost) {
       inlineHost.hidden = !online;
       if (online && panel.hidden) { panel.hidden = false; renderAll(); }
+      if (online) setTimeout(startFocus, 350);
+      else endFocus();
       return;   // no floating button on a page that has the embedded chat
     }
     if (!st.online) { btn.hidden = true; if (!panel.hidden) { form.hidden = true; } return; }

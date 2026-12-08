@@ -425,8 +425,6 @@ body.dlg-open{overflow:hidden}
  .door .arw{display:block}
 }
 @media(max-width:560px){
- .ag-inline .ag-starters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-14px;padding-bottom:2px}
- .ag-inline .ag-starters button{flex:none}
  #landing .motto{margin-top:2px}
 }
 

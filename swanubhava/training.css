@@ -171,3 +171,18 @@
 .swtr .trailer video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;background:var(--ink)}
 .swtr .trailer figcaption{font-size:14px;color:var(--ink-soft)}
 .swtr .trailer .fnote{font-size:13px;color:var(--ink-soft);margin:0;max-width:80ch}
+
+/* What you walk away with (Swanubhava): persona card, collection, blurred Revelation sample */
+.swtr .get-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:0 0 16px}
+.swtr .get{margin:0;background:var(--paper-2);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.swtr .get-f{position:relative;height:340px;display:flex;align-items:center;justify-content:center;padding:16px;background:var(--lilac);overflow:hidden}
+.swtr .get-f.dark{background:#16121F}
+.swtr .get-f img{max-width:100%;max-height:100%;height:auto;width:auto;border-radius:12px;display:block}
+.swtr .get-f.top{padding:0;align-items:flex-start;background:#fff}
+.swtr .get-f.top img{width:100%;max-height:none;border-radius:0}
+.swtr .get-tag{position:absolute;right:10px;bottom:10px;font:600 12px var(--sans);color:var(--ink);background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+.swtr .get figcaption{padding:16px 18px 18px}
+.swtr .get h3{margin:0 0 6px;font-size:17px}
+.swtr .get p{margin:0;font-size:14.5px;color:var(--ink-soft)}
+.swtr .get-f.top{height:380px}
+@media(max-width:860px){.swtr .get-grid{grid-template-columns:1fr}.swtr .get-f{height:auto;max-height:420px}.swtr .get-f.dark img{max-height:380px}.swtr .get-f.top{height:420px;max-height:none}}
