@@ -17,8 +17,8 @@
     { k: "explore", label: "Exploring" },
   ];
   var STARTERS = { unknown: [], ft: [], con: [], tr: [], explore: [] };   // filled from the Worker (worker/src/starters.js)
-  var CONTACT = "email kavee.gauravjoshi@gmail.com";
-  var CONTACT_URL = "https://gsj24983.github.io/contact.html";
+  var CONTACT = "email swanubhava.by.gsj@gmail.com";
+  var CONTACT_URL = "https://gsj24983.github.io/swanubhava/contact.html";
   var NAME = "OWL";
   // The site's owl mark, drawn inline so the widget works on every page
   var OWL = '<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 24C39 24 29 43 29 64c0 23 14 35 31 35s31-12 31-35c0-21-10-40-31-40z" fill="#17201D"/><path d="M35 33l9-15 7 17zM85 33l-9-15-7 17z" fill="#17201D"/><circle cx="50" cy="56" r="11" fill="#E9EAE6"/><circle cx="70" cy="56" r="11" fill="#E9EAE6"/><circle cx="50" cy="56" r="4.4" fill="#17201D"/><circle cx="70" cy="56" r="4.4" fill="#17201D"/><path d="M60 63l-5 8h10z" fill="#1D6657"/></svg>';

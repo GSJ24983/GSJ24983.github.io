@@ -59,7 +59,7 @@ SITES = {
                     ('in-their-words.html', 'In their words'), ('contact.html', 'Get in touch')],
                also='Also: <a href="swanubhava/">Swanubhava&trade; training</a> &middot; <a href="consulting/">Product consulting</a>',
                og='assets/og-owl.png',
-               vars=dict(journey_resumes=RES % (LNK % ('resume.pdf', 'Product Manager') + ' | ' + LNK % ('resume-ai-product.pdf', 'AI Product Manager')),
+               vars=dict(book_url='https://calendar.google.com/calendar/appointments/schedules/AcZssZ1XDeNwVAZi1P97_C77nRa33r7ooVlaouhvLpOvDdHNgoW_yLp5rlU6ecZvnu313G_JHspboRdv', reach_email='kavee.gauravjoshi@gmail.com', journey_resumes=RES % (LNK % ('resume.pdf', 'Product Manager') + ' | ' + LNK % ('resume-ai-product.pdf', 'AI Product Manager')),
                          deeper_note='Each of these opens the full version on How I think.', deeper_fw_first=FW_SWAN_LI, fw_also=FW_ALSO_IIBA + '.',
                          swan_href='swanubhava/', contact_belief='Open to senior product and transformation roles.',
                          reach_engage='', facts=FT_FACTS, book_note='', open_cls='open lite')),
@@ -69,7 +69,7 @@ SITES = {
                      ('thought-process.html', 'Thought process'), ('contact.html', 'Get in touch')],
                 also='Also: <a href="../swanubhava/">Swanubhava&trade; training</a> &middot; <a href="../">Full-time roles</a>',
                 og='assets/og-owl.png',
-                vars=dict(journey_resumes=RES % (LNK % ('resume-transformation.pdf', 'Transformation Consultant')),
+                vars=dict(book_url='https://calendar.google.com/calendar/appointments/schedules/AcZssZ1XDeNwVAZi1P97_C77nRa33r7ooVlaouhvLpOvDdHNgoW_yLp5rlU6ecZvnu313G_JHspboRdv', reach_email='kavee.gauravjoshi@gmail.com', journey_resumes=RES % (LNK % ('resume-transformation.pdf', 'Transformation Consultant')),
                           deeper_note='Each of these opens the full version on Proof or Thought process.', deeper_fw_first=FW_GBT_LI, fw_also=FW_ALSO_IIBA + ', and speaker at the IPA Summit on &lsquo;The Sherlock Way&rsquo; - simplifying complex business processes for automation.',
                           contact_belief='Open to consulting, fractional and advisory product engagements.',
                           reach_engage=ENGAGE % '<button class="btn" type="button" data-dialog="hw-con">How we&rsquo;d work</button>',
@@ -78,7 +78,7 @@ SITES = {
                nav=[('index.html', 'Home'), ('scenarios.html', 'Try a scenario'), ('trainer.html', 'The trainer'), ('contact.html', 'Get in touch')],
                also='<a href="%s">About Gaurav</a>' % BASE,
                og='assets/og-swanubhava.png', selfcontained=True,
-               vars=dict(journey_resumes='', contact_belief='Open to Swanubhava&trade; training and coaching for corporate teams, MBA programmes and individuals.',
+               vars=dict(book_url='https://calendar.google.com/calendar/appointments/schedules/AcZssZ0ycZV0Pw2BqxFGsg-dAze5dSbtUzOuBPomRMH3FC6_Vcon8YZLwnikxFKTjp5dVyuSa0uGFKcx', reach_email='swanubhava.by.gsj@gmail.com', journey_resumes='', contact_belief='Open to Swanubhava&trade; training and coaching for corporate teams, MBA programmes and individuals.',
                          reach_engage=ENGAGE % '<button class="btn" type="button" data-dialog="hw-tr">How we&rsquo;d work</button>',
                          facts=SHORT_FACTS, book_note='For training conversations.', open_cls='open sw-hero')),
 }
@@ -296,6 +296,13 @@ def main():
         dst = os.path.join(out, 'swanubhava', f)
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         shutil.copy(os.path.join(out, f), dst)
+    # On the Swanubhava site, OWL gives the Swanubhava address and contact page (role hand-offs still go to Gaurav's own email)
+    p = os.path.join(out, 'swanubhava', 'ask.js'); s = open(p, encoding='utf-8').read()
+    for a, b in (('var CONTACT = "email kavee.gauravjoshi@gmail.com";', 'var CONTACT = "email swanubhava.by.gsj@gmail.com";'),
+                 ('var CONTACT_URL = "https://gsj24983.github.io/contact.html";', 'var CONTACT_URL = "https://gsj24983.github.io/swanubhava/contact.html";')):
+        assert a in s, 'ask.js contact line changed: ' + a
+        s = s.replace(a, b)
+    open(p, 'w', encoding='utf-8').write(s)
     for f in SW_MOVE:
         src, dst = os.path.join(out, f), os.path.join(out, 'swanubhava', f)
         os.makedirs(os.path.dirname(dst), exist_ok=True)
